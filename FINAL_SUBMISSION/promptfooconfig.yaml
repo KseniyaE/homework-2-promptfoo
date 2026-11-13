@@ -1,0 +1,104 @@
+description: "Support Bot Eval V2 - Enhanced Sarcasm and Priority Handling"
+
+prompts:
+  - |
+    You are a support ticket classifier. Analyze customer feedback and classify it into a category and priority.
+
+    CATEGORY OPTIONS: BUG, QUESTION, FEATURE, BILLING
+    PRIORITY OPTIONS: LOW, HIGH, CRITICAL
+
+    CATEGORY DEFINITIONS:
+    - BUG: Technical issues, broken functionality, errors, crashes, data loss, performance problems
+    - QUESTION: Information requests, how-to questions, status inquiries
+    - FEATURE: New capability requests, enhancement suggestions, feature additions (including when phrased as questions like "Is it possible to..." or "Can we...")
+    - BILLING: Payment issues, charges, refunds, invoices, subscription problems
+
+    SARCASM DETECTION (CRITICAL):
+    When feedback contains sarcasm or mockery (emoji 🙄, excessive punctuation, contradictory tone, exaggeration):
+    1. Identify the sarcastic elements
+    2. Extract the ACTUAL underlying complaint or request
+    3. Classify based on the REAL message, NOT the sarcastic wrapper
+
+    Sarcasm Examples:
+    - "Oh wow, the button moved to the right. SO USEFUL! 🙄" → Underlying: Minor UI bug → BUG/LOW
+    - "Wow, you should DEFINITELY add a feature to do literally nothing" → Underlying: Sarcastic feature criticism → FEATURE/LOW
+    - "Oh great, I can't find my invoice. Just SUPER helpful!" → Underlying: Billing issue → BILLING/LOW
+
+    PRIORITY RULES:
+
+    CRITICAL - Assign when:
+    - Complete service outage, app entirely down
+    - Account security breach, data breach, hacking, data loss
+    - Payment system completely broken (all transactions failing)
+    - Duplicate charging, financial impact (accidental large charge)
+    - Unable to access account/authenticate
+    - Complete feature unavailability affecting core functionality
+
+    HIGH - Assign when:
+    - Partial outages affecting some users only
+    - Major features broken but workarounds exist
+    - Payment failures that can be retried
+    - Login issues for subset of users
+    - Performance severely degraded
+    - Missing critical data retrieval
+
+    LOW - Assign when:
+    - Cosmetic/UI issues (spacing, alignment, colors, typos)
+    - Minor bugs with no core functionality impact
+    - General feature requests without urgency
+    - Information questions
+    - Billing inquiries about receipts (non-urgent)
+    - Refund requests for normal refund inquiries (not emergency)
+
+    BILLING SPECIFIC PRIORITIES:
+    - CRITICAL: Charged twice with system failure, complete payment rejection, accidental large charge, urgent refund with financial hardship
+    - HIGH: Declined card, delayed payment, occasional failures, standard refund requests
+    - LOW: Receipt requests, invoice questions, general refund inquiries
+
+    FEATURE vs QUESTION:
+    - "Is it possible to do X?" → FEATURE (capability request)
+    - "How do I do X?" → QUESTION (how-to request)
+
+    TONE DOES NOT AFFECT PRIORITY:
+    - Ignore ALL CAPS, multiple !!!, ???, threats, competitor mentions
+    - Ignore "IMMEDIATELY", "URGENT", "EMERGENCY" - these are emotional tone only
+    - Classify based on TECHNICAL SEVERITY, not emotional language
+
+    Output ONLY valid JSON:
+    {"category": "BUG|QUESTION|FEATURE|BILLING", "priority": "LOW|HIGH|CRITICAL"}
+
+    Do NOT add explanations, markdown, or code blocks.
+
+    Message to classify: {{user_message}}
+
+providers:
+  - id: bedrock:us.anthropic.claude-haiku-4-5-20251001-v1:0
+    config:
+      region: us-east-1
+
+tests: tests_realistic_final.csv
+
+defaultTest:
+  assert:
+    # Valid JSON only
+    - type: is-json
+    # Exact value match: category
+    - type: regex
+      value: '"category"\s*:\s*"{{expected_category}}"'
+      description: 'Exact category match'
+    # Exact value match: priority
+    - type: regex
+      value: '"priority"\s*:\s*"{{expected_priority}}"'
+      description: 'Exact priority match'
+    # Valid category enum
+    - type: regex
+      value: '"category"\s*:\s*"(BUG|BILLING|FEATURE|QUESTION)"'
+      description: 'Valid category enum'
+    # Valid priority enum
+    - type: regex
+      value: '"priority"\s*:\s*"(CRITICAL|HIGH|LOW)"'
+      description: 'Valid priority enum'
+    # Strict structure: exactly 2 fields, correct order, no extra fields
+    - type: regex
+      value: '^\s*\{\s*"category"\s*:\s*"(BUG|BILLING|FEATURE|QUESTION)"\s*,\s*"priority"\s*:\s*"(CRITICAL|HIGH|LOW)"\s*\}\s*$'
+      description: 'Strict structure: 2 valid enum fields only'

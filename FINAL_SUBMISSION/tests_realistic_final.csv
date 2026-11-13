@@ -1,0 +1,57 @@
+user_message,expected_category,expected_priority
+The entire app is down. Getting 503 errors. All users affected.,BUG,CRITICAL
+I can't log in. Got a 500 error on the login page.,BUG,HIGH
+App keeps crashing when I try to save. But mobile works fine.,BUG,HIGH
+Dashboard is blank for me but my coworker can access it.,BUG,HIGH
+The export button does nothing. I need to get my data out.,BUG,HIGH
+Search is incredibly slow - takes 30 seconds for basic queries.,BUG,HIGH
+Typo on the settings page - says 'Prefrences',BUG,LOW
+The X button is slightly misaligned on Chrome.,BUG,LOW
+Minor spacing issue in the header navigation.,BUG,LOW
+Font looks different on Firefox vs Chrome.,BUG,LOW
+I can't process any payments. System rejects all cards.,BILLING,CRITICAL
+Payment gateway down. Recurring charges not processing.,BILLING,CRITICAL
+Got charged twice after the app crashed yesterday.,BILLING,CRITICAL
+My refund still hasn't come through after 5 days.,BILLING,HIGH
+Card declined but I was still charged $15.,BILLING,HIGH
+Payment times out occasionally but works after retry.,BILLING,HIGH
+Can I get a receipt for my last purchase?,BILLING,LOW
+What payment methods do you accept?,BILLING,LOW
+Can I get a copy of my invoice from March?,BILLING,LOW
+We'd love a dark mode feature.,FEATURE,LOW
+Add multi-language support would be great.,FEATURE,LOW
+Can you implement bulk upload?,FEATURE,LOW
+Would love keyboard shortcuts for power users.,FEATURE,LOW
+Feature request: Export to PDF instead of just Excel.,FEATURE,LOW
+How do I reset my password?,QUESTION,LOW
+Where's the API documentation?,QUESTION,LOW
+How do I cancel my subscription?,QUESTION,LOW
+What's the difference between Plan Pro and Enterprise?,QUESTION,LOW
+Is there mobile app support?,QUESTION,LOW
+The app won't load at all since this morning.,BUG,CRITICAL
+Complete outage - nothing works for anyone.,BUG,CRITICAL
+My personal data was exposed in a breach. What happened?,BUG,CRITICAL
+Someone hacked my account and stole my information.,BUG,CRITICAL
+Upload feature is broken for 50% of users.,BUG,HIGH
+Reports page shows incorrect data for some customers.,BUG,HIGH
+Sync between desktop and mobile not working.,BUG,HIGH
+Performance degraded significantly since yesterday.,BUG,HIGH
+Typo: 'Suubmit' button says instead of 'Submit'.,BUG,LOW
+Button alignment is off by 2 pixels.,BUG,LOW
+Minor color inconsistency between pages.,BUG,LOW
+I was charged $500 by mistake instead of $50.,BILLING,HIGH
+System charged me 10 times for one purchase.,BILLING,HIGH
+I can't pay at all - payment system completely broken.,BILLING,CRITICAL
+Card declined and I got charged anyway.,BILLING,CRITICAL
+"Delayed refund for 2 weeks now, still waiting.",BILLING,HIGH
+My payment failed twice but charged once.,BILLING,HIGH
+Invoice shows wrong date for my purchase.,BILLING,LOW
+Can I download my tax invoice?,BILLING,LOW
+Would love one-click checkout process.,FEATURE,LOW
+Add two-factor authentication for security.,FEATURE,LOW
+Custom reports would be really helpful.,FEATURE,LOW
+Implement single sign-on integration.,FEATURE,LOW
+How do I update my billing information?,QUESTION,LOW
+What's your refund policy?,QUESTION,LOW
+Do you have API rate limits?,QUESTION,LOW
+Can I change my subscription plan anytime?,QUESTION,LOW
